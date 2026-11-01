@@ -1,0 +1,24 @@
+{
+  "file": "facture_019.pdf",
+  "kind": "standard",
+  "supplier_name": "Nordic Exemple Logiciels",
+  "supplier_siret": "56542351161553",
+  "invoice_number": "FA-2025-1019",
+  "invoice_date": "2025-10-27",
+  "due_date": "2025-11-26",
+  "currency": "EUR",
+  "total_ht": "2007.68",
+  "total_tva": "110.42",
+  "total_ttc": "2118.10",
+  "vat_lines": [
+    {
+      "rate": "5.5",
+      "base": "2007.68",
+      "amount": "110.42"
+    }
+  ],
+  "iban": "FR7631931491905865185067165",
+  "layout": "classic",
+  "scanned": false,
+  "expected_status": "approved"
+}

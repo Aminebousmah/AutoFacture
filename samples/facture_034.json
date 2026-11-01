@@ -1,0 +1,24 @@
+{
+  "file": "facture_034.pdf",
+  "kind": "standard",
+  "supplier_name": "Maintenance Modèle SAS",
+  "supplier_siret": "49283276483505",
+  "invoice_number": "FA-2025-1034",
+  "invoice_date": "2025-03-14",
+  "due_date": "2025-04-13",
+  "currency": "EUR",
+  "total_ht": "1587.22",
+  "total_tva": "317.44",
+  "total_ttc": "1904.66",
+  "vat_lines": [
+    {
+      "rate": "20.0",
+      "base": "1587.22",
+      "amount": "317.44"
+    }
+  ],
+  "iban": "FR7662328588424745171236851",
+  "layout": "classic",
+  "scanned": false,
+  "expected_status": "approved"
+}

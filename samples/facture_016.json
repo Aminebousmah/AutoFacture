@@ -1,0 +1,24 @@
+{
+  "file": "facture_016.pdf",
+  "kind": "standard",
+  "supplier_name": "Boulangerie Démo Services",
+  "supplier_siret": "17816184959310",
+  "invoice_number": "FA-2025-1016",
+  "invoice_date": "2025-02-06",
+  "due_date": "2025-03-08",
+  "currency": "EUR",
+  "total_ht": "4406.74",
+  "total_tva": "881.35",
+  "total_ttc": "5288.09",
+  "vat_lines": [
+    {
+      "rate": "20.0",
+      "base": "4406.74",
+      "amount": "881.35"
+    }
+  ],
+  "iban": "FR7669096705466889373467065",
+  "layout": "two_columns",
+  "scanned": false,
+  "expected_status": "approved"
+}

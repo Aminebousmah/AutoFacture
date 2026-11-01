@@ -1,0 +1,421 @@
+{
+  "extractor": "rules",
+  "invoices": 40,
+  "scanned_included": 8,
+  "scanned_skipped_no_tesseract": 0,
+  "extraction_success_rate": 0.75,
+  "field_accuracy_all_invoices": {
+    "supplier_name": 0.75,
+    "supplier_siret": 0.75,
+    "invoice_number": 0.75,
+    "invoice_date": 0.75,
+    "due_date": 0.75,
+    "total_ht": 0.75,
+    "total_tva": 0.75,
+    "total_ttc": 0.75,
+    "iban": 0.75
+  },
+  "correct_routing_rate": 0.725,
+  "straight_through_rate": 0.6,
+  "straight_through_of_clean_invoices": 0.71875,
+  "false_approvals": [
+    "facture_040.pdf"
+  ],
+  "mean_seconds_per_invoice": 0.13849100089999808,
+  "llm_cost_usd_per_invoice": 0.0,
+  "rows": [
+    {
+      "file": "facture_001.pdf",
+      "kind": "multi_vat",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_002.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_003.pdf",
+      "kind": "standard",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_004.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_005.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_006.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_007.pdf",
+      "kind": "standard",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_008.pdf",
+      "kind": "multi_vat",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_009.pdf",
+      "kind": "credit_note",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_010.pdf",
+      "kind": "bad_total",
+      "layout": "table",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "amounts: HT + TVA = 1879.59 mais TTC = 1889.59"
+      ]
+    },
+    {
+      "file": "facture_011.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_012.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_013.pdf",
+      "kind": "credit_note",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_014.pdf",
+      "kind": "bad_total",
+      "layout": "table",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "amounts: HT + TVA = 1451.10 mais TTC = 1461.10"
+      ]
+    },
+    {
+      "file": "facture_015.pdf",
+      "kind": "credit_note",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_016.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_017.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_018.pdf",
+      "kind": "new_supplier",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "supplier: nouveau fournisseur : Nouveau Fournisseur Test"
+      ]
+    },
+    {
+      "file": "facture_019.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_020.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_021.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": true,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_022.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_023.pdf",
+      "kind": "credit_note",
+      "layout": "two_columns",
+      "scanned": true,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_024.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": true,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_025.pdf",
+      "kind": "standard",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_026.pdf",
+      "kind": "multi_vat",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_027.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": true,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_028.pdf",
+      "kind": "new_supplier",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "supplier: nouveau fournisseur : Nouveau Fournisseur Test"
+      ]
+    },
+    {
+      "file": "facture_029.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": true,
+      "expected": "approved",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_030.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_031.pdf",
+      "kind": "multi_vat",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_032.pdf",
+      "kind": "multi_vat",
+      "layout": "classic",
+      "scanned": true,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_033.pdf",
+      "kind": "multi_vat",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_034.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_035.pdf",
+      "kind": "bad_siret",
+      "layout": "free_text",
+      "scanned": true,
+      "expected": "needs_review",
+      "status": "failed",
+      "reasons": [
+        "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
+      ]
+    },
+    {
+      "file": "facture_036.pdf",
+      "kind": "bad_siret",
+      "layout": "table",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "siret: clé de Luhn invalide",
+        "supplier: nouveau fournisseur : Atelier Fictif Mobilier"
+      ]
+    },
+    {
+      "file": "facture_037.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": true,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_038.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": []
+    },
+    {
+      "file": "facture_039.pdf",
+      "kind": "duplicate",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "duplicate",
+      "status": "duplicate",
+      "reasons": [
+        "duplicate: facture FA-2025-1002 déjà enregistrée : 3edf8a2d3909471cb01ea117c9a1ecdb"
+      ]
+    },
+    {
+      "file": "facture_040.pdf",
+      "kind": "duplicate",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "duplicate",
+      "status": "approved",
+      "reasons": []
+    }
+  ]
+}

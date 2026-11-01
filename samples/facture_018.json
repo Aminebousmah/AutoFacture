@@ -1,0 +1,24 @@
+{
+  "file": "facture_018.pdf",
+  "kind": "new_supplier",
+  "supplier_name": "Nouveau Fournisseur Test",
+  "supplier_siret": "55641395376721",
+  "invoice_number": "FA-2025-1018",
+  "invoice_date": "2025-02-01",
+  "due_date": "2025-03-03",
+  "currency": "EUR",
+  "total_ht": "1215.56",
+  "total_tva": "121.56",
+  "total_ttc": "1337.12",
+  "vat_lines": [
+    {
+      "rate": "10.0",
+      "base": "1215.56",
+      "amount": "121.56"
+    }
+  ],
+  "iban": "FR7610033092327193745299124",
+  "layout": "classic",
+  "scanned": false,
+  "expected_status": "needs_review"
+}

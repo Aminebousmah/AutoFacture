@@ -1,0 +1,24 @@
+{
+  "file": "facture_039.pdf",
+  "kind": "duplicate",
+  "supplier_name": "Transports Imaginaires",
+  "supplier_siret": "54131647525532",
+  "invoice_number": "FA-2025-1002",
+  "invoice_date": "2025-03-11",
+  "due_date": "2025-04-10",
+  "currency": "EUR",
+  "total_ht": "3498.99",
+  "total_tva": "699.80",
+  "total_ttc": "4198.79",
+  "vat_lines": [
+    {
+      "rate": "20.0",
+      "base": "3498.99",
+      "amount": "699.80"
+    }
+  ],
+  "iban": "FR7682489638346578713315098",
+  "layout": "two_columns",
+  "scanned": false,
+  "expected_status": "duplicate"
+}

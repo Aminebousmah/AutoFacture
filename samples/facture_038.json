@@ -1,0 +1,24 @@
+{
+  "file": "facture_038.pdf",
+  "kind": "standard",
+  "supplier_name": "Papeterie du Vieux Port",
+  "supplier_siret": "20433218196003",
+  "invoice_number": "FA-2025-1038",
+  "invoice_date": "2025-03-14",
+  "due_date": "2025-04-13",
+  "currency": "EUR",
+  "total_ht": "1918.22",
+  "total_tva": "383.64",
+  "total_ttc": "2301.86",
+  "vat_lines": [
+    {
+      "rate": "20.0",
+      "base": "1918.22",
+      "amount": "383.64"
+    }
+  ],
+  "iban": "FR7695024026811775891783908",
+  "layout": "classic",
+  "scanned": false,
+  "expected_status": "approved"
+}

@@ -1,0 +1,24 @@
+{
+  "file": "facture_005.pdf",
+  "kind": "standard",
+  "supplier_name": "Atelier Fictif Mobilier",
+  "supplier_siret": "13890838637949",
+  "invoice_number": "FA-2025-1005",
+  "invoice_date": "2025-04-01",
+  "due_date": "2025-05-01",
+  "currency": "EUR",
+  "total_ht": "2586.15",
+  "total_tva": "258.62",
+  "total_ttc": "2844.77",
+  "vat_lines": [
+    {
+      "rate": "10.0",
+      "base": "2586.15",
+      "amount": "258.62"
+    }
+  ],
+  "iban": "FR7636026064746872343098050",
+  "layout": "classic",
+  "scanned": false,
+  "expected_status": "approved"
+}

@@ -1,0 +1,24 @@
+{
+  "file": "facture_015.pdf",
+  "kind": "credit_note",
+  "supplier_name": "Maintenance Modèle SAS",
+  "supplier_siret": "49283276483505",
+  "invoice_number": "AV-2025-1015",
+  "invoice_date": "2025-09-06",
+  "due_date": "2025-10-06",
+  "currency": "EUR",
+  "total_ht": "-1398.91",
+  "total_tva": "-139.89",
+  "total_ttc": "-1538.80",
+  "vat_lines": [
+    {
+      "rate": "10.0",
+      "base": "-1398.91",
+      "amount": "-139.89"
+    }
+  ],
+  "iban": "FR7648734714345581223623166",
+  "layout": "free_text",
+  "scanned": false,
+  "expected_status": "approved"
+}

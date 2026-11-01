@@ -1,0 +1,24 @@
+{
+  "file": "facture_009.pdf",
+  "kind": "credit_note",
+  "supplier_name": "Papeterie du Vieux Port",
+  "supplier_siret": "20433218196003",
+  "invoice_number": "AV-2025-1009",
+  "invoice_date": "2025-02-13",
+  "due_date": "2025-03-15",
+  "currency": "EUR",
+  "total_ht": "-4779.18",
+  "total_tva": "-262.85",
+  "total_ttc": "-5042.03",
+  "vat_lines": [
+    {
+      "rate": "5.5",
+      "base": "-4779.18",
+      "amount": "-262.85"
+    }
+  ],
+  "iban": "FR7680598262045053315869232",
+  "layout": "free_text",
+  "scanned": false,
+  "expected_status": "approved"
+}

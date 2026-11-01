@@ -1,0 +1,24 @@
+{
+  "file": "facture_013.pdf",
+  "kind": "credit_note",
+  "supplier_name": "Transports Imaginaires",
+  "supplier_siret": "54131647525532",
+  "invoice_number": "AV-2025-1013",
+  "invoice_date": "2025-06-19",
+  "due_date": "2025-07-19",
+  "currency": "EUR",
+  "total_ht": "-2356.23",
+  "total_tva": "-235.62",
+  "total_ttc": "-2591.85",
+  "vat_lines": [
+    {
+      "rate": "10.0",
+      "base": "-2356.23",
+      "amount": "-235.62"
+    }
+  ],
+  "iban": "FR7638721489513433200379176",
+  "layout": "free_text",
+  "scanned": false,
+  "expected_status": "approved"
+}
