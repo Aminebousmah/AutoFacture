@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: autofacture
+          POSTGRES_USER: autofacture
+          POSTGRES_PASSWORD: ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U autofacture"
+          --health-interval 5s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql://autofacture:ci-only@localhost:5432/autofacture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync
+      - run: psql "$TEST_DATABASE_URL" -f db/migrations/001_init.sql
+      - run: uv run ruff check .
+      - run: uv run pytest -q
