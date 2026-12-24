@@ -74,24 +74,24 @@ received → text_read → extracted → checked → duplicate → human_reject 
 uv run python eval/run.py --samples samples/ --extractor llm
 ```
 
-Résultats sur les 40 factures factices, dont 8 scannées passées à l'OCR dans le conteneur :
+Résultats sur les 40 factures factices, dont 8 scannées passées à l'OCR, mesurés dans GitHub Actions :
 
 | Mesure, extracteur à règles | Résultat |
 |---|---:|
 | Factures dont l'extraction aboutit | 30 sur 40 (75 %) |
 | Champs exacts sur ces 30 factures | 100 % |
-| Factures correctement orientées | 29 sur 40 (72,5 %) |
-| Factures traitées sans intervention | 24 sur 40 (60 %) |
+| Factures correctement orientées | 30 sur 40 (75 %) |
+| Factures traitées sans intervention | 23 sur 40 (57,5 %) |
 | Factures saines traitées sans intervention | 23 sur 32 (71,9 %) |
-| **Fausses approbations** | **1 sur 40** |
-| Temps moyen par facture, OCR compris | 0,14 s |
+| **Fausses approbations** | **0 sur 40** |
+| Temps moyen par facture, OCR compris | 0,16 s |
 | Coût LLM | Sans objet |
 
 Comment lire ces chiffres :
 
 - **Les 100 % ne prouvent pas la qualité de l'extracteur.** Les règles ont été écrites en connaissant les mises en page du générateur. Elles échouent sur les 10 factures à mise en page libre, qui représentent le vrai enjeu d'un LLM.
 - **Un échec reste sûr.** Les 10 factures illisibles partent en validation humaine au lieu d'être approuvées.
-- **Mesures antérieures au contrôle des copies d'illisibles.** La fausse approbation était `facture_040`, copie de `facture_021`, un scan que les règles n'ont pas su lire. Le nouveau contrôle la vise directement ([ADR 0001](docs/adr/0001-copie-illisible.md)). La CI refait l'évaluation complète, OCR compris, et échoue si une facture est approuvée à tort.
+- **La fausse approbation a disparu.** `facture_040` copie `facture_021`, un scan que les règles n'ont pas su lire. Elle était approuvée à tort. Elle est maintenant bloquée : son numéro, son total et sa date se retrouvent dans le texte du document illisible ([ADR 0001](docs/adr/0001-copie-illisible.md)). La CI refait cette évaluation à chaque modification et échoue si une facture est approuvée à tort.
 
 ## Ce qui entoure la chaîne
 
