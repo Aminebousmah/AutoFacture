@@ -39,7 +39,7 @@ flowchart TD
 | **Montants** | HT + TVA = TTC à ±0,01 €, et les lignes de TVA somment au total | Validation humaine |
 | **SIRET** | 14 chiffres, clé de Luhn, existence via l'API Recherche d'entreprises, avec cache | Validation humaine |
 | **Doublon** | Même fournisseur et même numéro, ou même fichier | Statut `duplicate`, validation humaine |
-| **Copie d'un illisible** | Au moins deux preuves (numéro, total, date) retrouvées dans le texte d'un document que l'extraction n'a pas su lire | Statut `duplicate`, validation humaine |
+| **Copie d'un document en attente** | Au moins deux preuves (numéro, total, date) retrouvées dans le texte d'un document mal lu ou pas encore validé | Statut `duplicate`, validation humaine |
 | **IBAN** | L'IBAN extrait figure dans le texte de la facture ; s'il manque, le texte n'en contient pas | Validation humaine |
 | **Fournisseur** | Présent dans la table `suppliers` | Validation humaine |
 | **Confiance** | Chaque champ au-dessus du seuil, réglable | Validation humaine |
@@ -97,7 +97,7 @@ Comment lire ces chiffres :
 ## Ce qui entoure la chaîne
 
 - **Modèle local.** `EXTRACTOR=ollama` lit les factures avec un modèle ouvert, sans qu'elles quittent la machine ([ADR 0002](docs/adr/0002-modele-local.md)).
-- **pgvector.** Il retrouve les documents illisibles proches d'une nouvelle facture, puis le code cherche des preuves dans leur texte ([ADR 0001](docs/adr/0001-copie-illisible.md)).
+- **pgvector.** Il retrouve les documents en attente proches d'une nouvelle facture, puis le code cherche des preuves dans leur texte ([ADR 0001](docs/adr/0001-copie-illisible.md)).
 - **dbt.** Parcours de chaque facture, dépenses par fournisseur et montants inhabituels ([ADR 0003](docs/adr/0003-dbt.md)).
 - **Kubernetes.** La CI déploie la chaîne sur un vrai cluster jetable et y envoie les 40 factures ([ADR 0004](docs/adr/0004-kubernetes.md)).
 

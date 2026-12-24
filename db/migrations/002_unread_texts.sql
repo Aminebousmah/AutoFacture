@@ -1,4 +1,4 @@
--- Text of every document read, to recognise the copy of one whose extraction failed.
+-- Text of every document read, to recognise the copy of one that nobody has validated yet.
 -- IBANs are masked before they get here.
 create extension if not exists vector;
 
@@ -8,5 +8,4 @@ create table if not exists invoice_texts (
     embedding  vector(256) not null
 );
 
-create index if not exists invoice_texts_embedding
-    on invoice_texts using hnsw (embedding vector_cosine_ops);
+-- No approximate index: only the pending documents are compared, and none may be missed.

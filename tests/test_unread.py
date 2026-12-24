@@ -49,6 +49,17 @@ def test_copy_of_an_unread_invoice_is_not_approved(pipeline):
     assert original.invoice_id in copy.review_reasons[0]
 
 
+def test_copy_of_an_invoice_read_without_its_siret_is_not_approved(pipeline, invoice):
+    """Seen with a local model: the original waits for a human, under a key its copy lacks."""
+    pipeline.extractor.invoice = invoice.model_copy(update={"supplier_siret": None})
+    original = pipeline.process(pdf_bytes(COPY + " (scan)"))
+    assert original.status is InvoiceStatus.NEEDS_REVIEW
+    pipeline.extractor.invoice = invoice
+    copy = pipeline.process(pdf_bytes(COPY))
+    assert copy.status is InvoiceStatus.DUPLICATE
+    assert original.invoice_id in copy.review_reasons[0]
+
+
 def test_same_subscription_next_month_is_not_a_copy(pipeline):
     """Same supplier, same wording, same amount: only one piece of evidence out of three."""
     pipeline.process(pdf_bytes(NEXT_MONTH))

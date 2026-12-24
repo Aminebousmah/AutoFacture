@@ -12,6 +12,9 @@ from psycopg.rows import dict_row
 
 from api.schemas import ExtractedInvoice, InvoiceStatus
 
+# Nobody has vouched for what was read on these: a wrong or missing field may hide a double
+PENDING = (InvoiceStatus.FAILED, InvoiceStatus.NEEDS_REVIEW)
+
 
 @dataclass
 class StoredInvoice:
@@ -31,7 +34,7 @@ class Store(Protocol):
     def save(self, stored: StoredInvoice, supplier_key: str, number: str) -> None: ...
     def get(self, invoice_id: str) -> StoredInvoice | None: ...
     def save_text(self, invoice_id: str, body: str, embedding: list[float]) -> None: ...
-    def closest_unread(self, embedding: list[float], limit: int) -> list[tuple[str, str]]: ...
+    def closest_pending(self, embedding: list[float], limit: int) -> list[tuple[str, str]]: ...
     def log_event(
         self, invoice_id: str, event: str, actor: str = "system", detail: dict | None = None
     ) -> None: ...
@@ -71,16 +74,16 @@ class InMemoryStore:
     def save_text(self, invoice_id: str, body: str, embedding: list[float]) -> None:
         self.texts[invoice_id] = (body, embedding)
 
-    def closest_unread(self, embedding: list[float], limit: int) -> list[tuple[str, str]]:
+    def closest_pending(self, embedding: list[float], limit: int) -> list[tuple[str, str]]:
         def similarity(item: tuple[str, tuple[str, list[float]]]) -> float:
             return sum(a * b for a, b in zip(embedding, item[1][1], strict=True))
 
-        unread = [
+        pending = [
             (key, value)
             for key, value in self.texts.items()
-            if self.invoices[key].status is InvoiceStatus.FAILED
+            if self.invoices[key].status in PENDING
         ]
-        ranked = sorted(unread, key=similarity, reverse=True)
+        ranked = sorted(pending, key=similarity, reverse=True)
         return [(key, body) for key, (body, _) in ranked[:limit]]
 
     def log_event(
@@ -173,12 +176,15 @@ class PostgresStore:
             (invoice_id, body, json.dumps(embedding)),
         )
 
-    def closest_unread(self, embedding: list[float], limit: int) -> list[tuple[str, str]]:
+    def closest_pending(self, embedding: list[float], limit: int) -> list[tuple[str, str]]:
         rows = self.connection.execute(
-            "select t.invoice_id, t.body from invoice_texts t "
-            "join invoices i using (invoice_id) where i.status = %s "
-            "order by t.embedding <=> %s::vector limit %s",
-            (InvoiceStatus.FAILED.value, json.dumps(embedding), limit),
+            # Filter first, then rank them all: an approximate index would rank first, and could
+            # drop the one document that matters
+            "with pending as materialized ("
+            "  select t.invoice_id, t.body, t.embedding from invoice_texts t"
+            "  join invoices i using (invoice_id) where i.status = any(%s)"
+            ") select invoice_id, body from pending order by embedding <=> %s::vector limit %s",
+            ([status.value for status in PENDING], json.dumps(embedding), limit),
         ).fetchall()
         return [(row["invoice_id"], row["body"]) for row in rows]
 
