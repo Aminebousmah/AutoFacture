@@ -1,0 +1,41 @@
+# Measures an open-weight model on the sample invoices. Slow on a CPU, so not on every push.
+name: Évaluation LLM local
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Modèle Ollama
+        default: qwen2.5:3b
+  pull_request:
+    paths: [api/local_llm.py, api/extractor.py, prompts/**, .github/workflows/llm-eval.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  ollama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OLLAMA_MODEL: ${{ inputs.model || 'qwen2.5:3b' }}
+    services:
+      ollama:
+        image: ollama/ollama:0.6.8
+        ports:
+          - 11434:11434
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
+      - run: |
+          curl -sf http://localhost:11434/api/pull -d "{\"model\": \"$OLLAMA_MODEL\", \"stream\": false}"
+      - run: uv run python eval/run.py --extractor ollama
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: eval/results_ollama.json
+          if-no-files-found: ignore

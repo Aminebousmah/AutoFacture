@@ -1,0 +1,19 @@
+# ADR 0001 : reconnaître la copie d'une facture illisible
+
+## Contexte
+Le contrôle de doublon compare des numéros de facture. Un scan dont l'extraction a échoué n'en a pas. Sa copie, elle bien lisible, passait donc tous les contrôles. L'évaluation le montrait : `facture_040`, copie de `facture_021`, était approuvée à tort.
+
+## Options
+- **Bloquer toutes les factures** tant qu'un document illisible attend : sûr, mais un seul scan arrêterait toute la chaîne.
+- **Comparer la ressemblance des textes** et bloquer au-dessus d'un seuil : les factures mensuelles d'un même fournisseur se ressemblent toutes, donc beaucoup de fausses alertes.
+- **Chercher des preuves** dans le texte du document illisible : numéro, total et date.
+
+## Décision
+La troisième option. Le texte lu est conservé même quand l'extraction échoue, IBAN masqué. Un index vectoriel pgvector propose les 20 documents illisibles les plus proches, puis le code cherche les trois preuves dans leur texte. Deux sur trois suffisent à bloquer.
+
+L'index propose, il ne décide jamais. Les vecteurs sont des trigrammes de caractères hachés : aucun modèle à charger, et une erreur d'OCR n'en change que quelques-uns.
+
+## Conséquences
+- Un abonnement mensuel au même montant n'est pas bloqué : seul le total concorde.
+- Les confusions fréquentes de l'OCR, comme O et 0 ou l et 1, sont neutralisées pour le numéro.
+- Un scan trop abîmé pour livrer deux preuves laisse encore passer sa copie.

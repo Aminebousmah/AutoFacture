@@ -1,5 +1,6 @@
 {
   "extractor": "rules",
+  "model": "regex-baseline",
   "invoices": 40,
   "scanned_included": 8,
   "scanned_skipped_no_tesseract": 0,
@@ -15,13 +16,12 @@
     "total_ttc": 0.75,
     "iban": 0.75
   },
-  "correct_routing_rate": 0.725,
-  "straight_through_rate": 0.6,
+  "field_accuracy_when_extracted": 1.0,
+  "correct_routing_rate": 0.75,
+  "straight_through_rate": 0.575,
   "straight_through_of_clean_invoices": 0.71875,
-  "false_approvals": [
-    "facture_040.pdf"
-  ],
-  "mean_seconds_per_invoice": 0.13849100089999808,
+  "false_approvals": [],
+  "mean_seconds_per_invoice": 0.16389054377500029,
   "llm_cost_usd_per_invoice": 0.0,
   "rows": [
     {
@@ -31,7 +31,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_002.pdf",
@@ -40,7 +41,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_003.pdf",
@@ -49,7 +51,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_004.pdf",
@@ -60,7 +63,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_005.pdf",
@@ -69,7 +73,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_006.pdf",
@@ -78,7 +83,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_007.pdf",
@@ -87,7 +93,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_008.pdf",
@@ -96,7 +103,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_009.pdf",
@@ -107,7 +115,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_010.pdf",
@@ -118,7 +127,8 @@
       "status": "needs_review",
       "reasons": [
         "amounts: HT + TVA = 1879.59 mais TTC = 1889.59"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_011.pdf",
@@ -129,7 +139,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_012.pdf",
@@ -138,7 +149,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_013.pdf",
@@ -149,7 +161,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_014.pdf",
@@ -160,7 +173,8 @@
       "status": "needs_review",
       "reasons": [
         "amounts: HT + TVA = 1451.10 mais TTC = 1461.10"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_015.pdf",
@@ -171,7 +185,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_016.pdf",
@@ -180,7 +195,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_017.pdf",
@@ -191,7 +207,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_018.pdf",
@@ -202,7 +219,8 @@
       "status": "needs_review",
       "reasons": [
         "supplier: nouveau fournisseur : Nouveau Fournisseur Test"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_019.pdf",
@@ -211,7 +229,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_020.pdf",
@@ -222,7 +241,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_021.pdf",
@@ -233,7 +253,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_022.pdf",
@@ -242,7 +263,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_023.pdf",
@@ -251,7 +273,8 @@
       "scanned": true,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_024.pdf",
@@ -260,7 +283,8 @@
       "scanned": true,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_025.pdf",
@@ -269,7 +293,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_026.pdf",
@@ -278,7 +303,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_027.pdf",
@@ -287,7 +313,8 @@
       "scanned": true,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_028.pdf",
@@ -298,7 +325,8 @@
       "status": "needs_review",
       "reasons": [
         "supplier: nouveau fournisseur : Nouveau Fournisseur Test"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_029.pdf",
@@ -309,7 +337,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_030.pdf",
@@ -318,7 +347,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_031.pdf",
@@ -327,7 +357,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_032.pdf",
@@ -336,7 +367,8 @@
       "scanned": true,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_033.pdf",
@@ -345,7 +377,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_034.pdf",
@@ -354,7 +387,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_035.pdf",
@@ -365,7 +399,8 @@
       "status": "failed",
       "reasons": [
         "extraction: champs introuvables : invoice_number, total_ht, total_tva, total_ttc"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_036.pdf",
@@ -377,7 +412,8 @@
       "reasons": [
         "siret: clé de Luhn invalide",
         "supplier: nouveau fournisseur : Atelier Fictif Mobilier"
-      ]
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_037.pdf",
@@ -386,7 +422,8 @@
       "scanned": true,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_038.pdf",
@@ -395,7 +432,8 @@
       "scanned": false,
       "expected": "approved",
       "status": "approved",
-      "reasons": []
+      "reasons": [],
+      "wrong_fields": []
     },
     {
       "file": "facture_039.pdf",
@@ -405,8 +443,9 @@
       "expected": "duplicate",
       "status": "duplicate",
       "reasons": [
-        "duplicate: facture FA-2025-1002 déjà enregistrée : 3edf8a2d3909471cb01ea117c9a1ecdb"
-      ]
+        "duplicate: facture FA-2025-1002 déjà enregistrée : 6cc507d593284a86b3a88e450367a535"
+      ],
+      "wrong_fields": []
     },
     {
       "file": "facture_040.pdf",
@@ -414,8 +453,11 @@
       "layout": "classic",
       "scanned": false,
       "expected": "duplicate",
-      "status": "approved",
-      "reasons": []
+      "status": "duplicate",
+      "reasons": [
+        "duplicate: copie probable du document illisible 663e2636e5ba4abbaaf6561afb3fb38f (numéro, total TTC, date)"
+      ],
+      "wrong_fields": []
     }
   ]
 }

@@ -96,17 +96,20 @@ def evaluate(samples: Path, extractor_name: str, threshold: float) -> dict:
             false_approvals.append(truth["file"])
         rows.append({"file": truth["file"], "kind": truth["kind"], "layout": truth["layout"],
                      "scanned": truth["scanned"], "expected": truth["expected_status"],
-                     "status": status, "reasons": result.review_reasons})
+                     "status": status, "reasons": result.review_reasons,
+                     "wrong_fields": [f for f, hit in field_hits.items() if not hit]})
 
     n = len(truths)
     expected_auto = sum(t["expected_status"] == "approved" for t in truths)
     return {
         "extractor": extractor_name,
+        "model": getattr(extractor.inner, "model", None),
         "invoices": n,
         "scanned_included": sum(t["scanned"] for t in truths),
         "scanned_skipped_no_tesseract": len(skipped),
         "extraction_success_rate": extracted / n,
         "field_accuracy_all_invoices": {f: hits[f] / n for f in FIELDS},
+        "field_accuracy_when_extracted": sum(hits.values()) / max(extracted * len(FIELDS), 1),
         "correct_routing_rate": status_hits / n,
         "straight_through_rate": automated / n,
         "straight_through_of_clean_invoices": automated_correctly / expected_auto,
@@ -120,7 +123,7 @@ def evaluate(samples: Path, extractor_name: str, threshold: float) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=Path, default=ROOT / "samples")
-    parser.add_argument("--extractor", default="rules", choices=("rules", "llm"))
+    parser.add_argument("--extractor", default="rules", choices=("rules", "llm", "ollama"))
     parser.add_argument("--threshold", type=float, default=0.75)
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()

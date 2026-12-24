@@ -11,7 +11,9 @@ from api.checks.amounts import check_amounts
 from api.checks.duplicates import check_duplicate, normalise_number
 from api.checks.siret import SiretRegistry, check_siret
 from api.checks.suppliers import check_supplier
+from api.checks.unread import check_unread_twin, embed
 from api.extractor import ExtractionError, Extractor
+from api.masking import mask_text
 from api.notify import review_message
 from api.pdf_text import read_pdf
 from api.schemas import (
@@ -87,6 +89,8 @@ class Pipeline:
         try:
             pdf = read_pdf(pdf_bytes)
             self.store.log_event(invoice_id, "text_read", detail={"method": pdf.method})
+            # Kept even if the extraction fails: it is what makes a later copy recognisable
+            self.store.save_text(invoice_id, mask_text(pdf.text), embed(mask_text(pdf.text)))
             extraction = self.extractor.extract(pdf.text)
         except ExtractionError as error:
             return self._failed(invoice_id, file_hash, str(error))
@@ -103,6 +107,9 @@ class Pipeline:
             },
         )
         checks = self.run_checks(invoice, file_hash, invoice_id)
+        if all(check.passed for check in checks if check.name == "duplicate"):
+            twin = check_unread_twin(invoice, pdf.text, self.store, invoice_id)
+            checks = [twin if check.name == "duplicate" else check for check in checks]
         failed = [check for check in checks if not check.passed]
         self.store.log_event(
             invoice_id, "checked", detail={c.name: c.passed for c in checks}
