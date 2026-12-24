@@ -1,9 +1,9 @@
-"""Is this invoice the copy of a document nobody could read yet?
+"""Is this invoice the copy of a document nobody has validated yet?
 
-The usual duplicate check compares invoice numbers. A scan whose extraction failed has none, so
-its copy went through. Its raw text was read though, and that text is enough to recognise it.
+The usual duplicate check compares supplier and number. A scan that was not read, or read without
+its SIRET, has no usable key, so its copy went through. Its raw text is enough to recognise it.
 
-A vector index proposes the closest unread documents, whatever their number. It never decides:
+A vector search proposes the closest pending documents, whatever their number. It never decides:
 invoices of one supplier all look alike. Only hard evidence found in the old text counts.
 """
 
@@ -76,7 +76,7 @@ def evidence(invoice: ExtractedInvoice, text: str) -> list[str]:
 def check_unread_twin(
     invoice: ExtractedInvoice, text: str, store: Store, current_id: str
 ) -> CheckResult:
-    for other_id, other_text in store.closest_unread(embed(text), CANDIDATES):
+    for other_id, other_text in store.closest_pending(embed(text), CANDIDATES):
         if other_id == current_id:
             continue
         shared = evidence(invoice, other_text)
@@ -84,6 +84,6 @@ def check_unread_twin(
             return CheckResult(
                 name="duplicate",
                 passed=False,
-                detail=f"copie probable du document illisible {other_id} ({', '.join(shared)})",
+                detail=f"copie probable du document non validé {other_id} ({', '.join(shared)})",
             )
     return CheckResult(name="duplicate", passed=True)

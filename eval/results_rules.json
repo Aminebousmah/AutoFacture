@@ -21,7 +21,8 @@
   "straight_through_rate": 0.575,
   "straight_through_of_clean_invoices": 0.71875,
   "false_approvals": [],
-  "mean_seconds_per_invoice": 0.16389054377500029,
+  "wrong_iban_approvals": [],
+  "mean_seconds_per_invoice": 0.2303829997500003,
   "llm_cost_usd_per_invoice": 0.0,
   "rows": [
     {
@@ -443,7 +444,7 @@
       "expected": "duplicate",
       "status": "duplicate",
       "reasons": [
-        "duplicate: facture FA-2025-1002 déjà enregistrée : 6cc507d593284a86b3a88e450367a535"
+        "duplicate: facture FA-2025-1002 déjà enregistrée : c3d179ac7b02498485ecadf5846c4a10"
       ],
       "wrong_fields": []
     },
@@ -455,7 +456,7 @@
       "expected": "duplicate",
       "status": "duplicate",
       "reasons": [
-        "duplicate: copie probable du document illisible 663e2636e5ba4abbaaf6561afb3fb38f (numéro, total TTC, date)"
+        "duplicate: copie probable du document non validé 80b36e22782448b19417604c7a069869 (numéro, total TTC, date)"
       ],
       "wrong_fields": []
     }

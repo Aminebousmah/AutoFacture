@@ -39,7 +39,7 @@ flowchart TD
 | **Montants** | HT + TVA = TTC à ±0,01 €, et les lignes de TVA somment au total | Validation humaine |
 | **SIRET** | 14 chiffres, clé de Luhn, existence via l'API Recherche d'entreprises, avec cache | Validation humaine |
 | **Doublon** | Même fournisseur et même numéro, ou même fichier | Statut `duplicate`, validation humaine |
-| **Copie d'un illisible** | Au moins deux preuves (numéro, total, date) retrouvées dans le texte d'un document que l'extraction n'a pas su lire | Statut `duplicate`, validation humaine |
+| **Copie d'un document en attente** | Au moins deux preuves (numéro, total, date) retrouvées dans le texte d'un document mal lu ou pas encore validé | Statut `duplicate`, validation humaine |
 | **IBAN** | L'IBAN extrait figure dans le texte de la facture ; s'il manque, le texte n'en contient pas | Validation humaine |
 | **Fournisseur** | Présent dans la table `suppliers` | Validation humaine |
 | **Confiance** | Chaque champ au-dessus du seuil, réglable | Validation humaine |
@@ -69,35 +69,37 @@ received → text_read → extracted → checked → duplicate → human_reject 
 
 ## Évaluation
 
-**Ce qui est mesuré ici, c'est l'extracteur à base de règles**, qui sert de référence gratuite et hors ligne. L'extraction par LLM est implémentée mais **n'a pas encore été évaluée**, faute de clé API dans mon environnement de développement. Aucun chiffre de précision LLM ni de coût par facture n'est donc publié pour l'instant. Pour le produire :
+Deux extracteurs sont mesurés sur les 40 factures factices, dont 8 scannées passées à l'OCR, dans GitHub Actions :
+
+| Mesure | Règles | Modèle local, qwen2.5:3b |
+|---|---:|---:|
+| Factures dont l'extraction aboutit | 30 sur 40 | **40 sur 40** |
+| Champs exacts sur ces factures | 100 % | 93 % |
+| Factures correctement orientées | **30 sur 40** | 25 sur 40 |
+| Factures traitées sans intervention | **23 sur 40** | 17 sur 40 |
+| **Fausses approbations** | **0** | **0** |
+| **Approuvées avec un mauvais IBAN** | **0** | **0** |
+| Temps moyen par facture, sans carte graphique | 0,23 s | 43 s |
+
+**Claude n'a pas encore été évalué**, faute de clé API dans mon environnement de développement. Aucun chiffre de précision ni de coût n'est donc publié pour lui. Pour le mesurer :
 
 ```bash
 uv run python eval/run.py --samples samples/ --extractor llm
 ```
 
-Résultats sur les 40 factures factices, dont 8 scannées passées à l'OCR, mesurés dans GitHub Actions :
-
-| Mesure, extracteur à règles | Résultat |
-|---|---:|
-| Factures dont l'extraction aboutit | 30 sur 40 (75 %) |
-| Champs exacts sur ces 30 factures | 100 % |
-| Factures correctement orientées | 30 sur 40 (75 %) |
-| Factures traitées sans intervention | 23 sur 40 (57,5 %) |
-| Factures saines traitées sans intervention | 23 sur 32 (71,9 %) |
-| **Fausses approbations** | **0 sur 40** |
-| Temps moyen par facture, OCR compris | 0,16 s |
-| Coût LLM | Sans objet |
-
 Comment lire ces chiffres :
 
-- **Les 100 % ne prouvent pas la qualité de l'extracteur.** Les règles ont été écrites en connaissant les mises en page du générateur. Elles échouent sur les 10 factures à mise en page libre, qui représentent le vrai enjeu d'un LLM.
-- **Un échec reste sûr.** Les 10 factures illisibles partent en validation humaine au lieu d'être approuvées.
+- **Le modèle local lit tout, mais pas tout juste.** Fournisseur, numéro, dates, HT et TTC sont exacts sur les 40 factures. Il se trompe de SIRET sur 13 d'entre elles et d'IBAN sur 10. Un chiffre oublié suffit, et les contrôles envoient alors la facture à un humain.
+- **Il a servi à trouver deux failles.** La première mesure approuvait trois factures avec un IBAN faux ou oublié ([ADR 0005](docs/adr/0005-controle-iban.md)). La deuxième approuvait une copie dont l'original avait été lu sans SIRET ([ADR 0001](docs/adr/0001-copie-illisible.md)). Les contrôles ont été renforcés après chacune : ces 40 factures ont donc servi à corriger la chaîne, pas seulement à la noter.
+- **Ses réponses varient.** Deux mesures avec le même modèle et le même prompt donnent 26 puis 25 factures bien orientées. Lors de la dernière, l'original a été lu avec son SIRET : c'est un test, et non cette mesure, qui prouve la seconde correction.
+- **Les 100 % des règles ne prouvent pas leur qualité.** Elles ont été écrites en connaissant les mises en page du générateur. Elles échouent sur les 10 factures à mise en page libre, que le modèle local lit, mais qui finissent toutes en validation humaine.
+- **Un échec reste sûr.** Les 10 factures que les règles ne lisent pas partent en validation humaine au lieu d'être approuvées.
 - **La fausse approbation a disparu.** `facture_040` copie `facture_021`, un scan que les règles n'ont pas su lire. Elle était approuvée à tort. Elle est maintenant bloquée : son numéro, son total et sa date se retrouvent dans le texte du document illisible ([ADR 0001](docs/adr/0001-copie-illisible.md)). La CI refait cette évaluation à chaque modification et échoue si une facture est approuvée à tort.
 
 ## Ce qui entoure la chaîne
 
 - **Modèle local.** `EXTRACTOR=ollama` lit les factures avec un modèle ouvert, sans qu'elles quittent la machine ([ADR 0002](docs/adr/0002-modele-local.md)).
-- **pgvector.** Il retrouve les documents illisibles proches d'une nouvelle facture, puis le code cherche des preuves dans leur texte ([ADR 0001](docs/adr/0001-copie-illisible.md)).
+- **pgvector.** Il retrouve les documents en attente proches d'une nouvelle facture, puis le code cherche des preuves dans leur texte ([ADR 0001](docs/adr/0001-copie-illisible.md)).
 - **dbt.** Parcours de chaque facture, dépenses par fournisseur et montants inhabituels ([ADR 0003](docs/adr/0003-dbt.md)).
 - **Kubernetes.** La CI déploie la chaîne sur un vrai cluster jetable et y envoie les 40 factures ([ADR 0004](docs/adr/0004-kubernetes.md)).
 
@@ -158,7 +160,7 @@ Le test d'intégration sur un vrai PostgreSQL se lance avec `TEST_DATABASE_URL=p
 
 ## Limites
 
-- **Extraction LLM non mesurée** : voir plus haut. L'évaluation du modèle local se lance à la main dans GitHub Actions.
+- **Claude non évalué**, et un seul modèle local mesuré, un petit : un plus grand ferait sans doute mieux, mais plus lentement.
 - **Workflow n8n non exécuté avec de vrais comptes.** Il s'importe dans n8n, mais l'email, Drive, Sheets et Telegram n'ont pas été testés de bout en bout, faute de comptes connectés. Il n'y a donc pas encore de capture de la validation dans Telegram.
 - **Changement d'IBAN non détecté.** L'IBAN est comparé au document, pas à celui des factures précédentes du même fournisseur. Une fausse facture bien imitée passerait ce contrôle.
 - **Bouton Corriger.** Il relance les contrôles, mais la saisie des valeurs passe par `POST /validate`. Il n'y a pas de formulaire dans Telegram.

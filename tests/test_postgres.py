@@ -8,10 +8,11 @@ import pytest
 from fpdf import FPDF
 
 from api.checks.siret import StaticSiretRegistry
+from api.checks.unread import embed
 from api.extractor import Extraction, ExtractionError
 from api.pipeline import Pipeline
 from api.schemas import Decision, InvoiceStatus, ValidateRequest
-from api.store import PostgresStore
+from api.store import PostgresStore, StoredInvoice
 from tests.conftest import VALID_SIRET, high_confidence
 
 DSN = os.environ.get("TEST_DATABASE_URL")
@@ -138,3 +139,15 @@ def test_failed_extraction_then_late_duplicate_is_caught_at_correction(pipeline,
     )
     assert outcome.status is InvoiceStatus.NEEDS_REVIEW
     assert any("duplicate" in reason for reason in outcome.review_reasons)
+
+
+def test_copy_of_a_pending_document_is_found_in_the_database(pg_store):
+    texts = {uuid.uuid4().hex: status for status in ("failed", "needs_review", "approved")}
+    for invoice_id, status in texts.items():
+        pg_store.save(
+            StoredInvoice(invoice_id, invoice_id, InvoiceStatus(status), None, "", ""), "", ""
+        )
+        pg_store.save_text(invoice_id, invoice_id, embed(invoice_id))
+    for invoice_id, status in texts.items():
+        found = [other for other, _ in pg_store.closest_pending(embed(invoice_id), 1)]
+        assert (found == [invoice_id]) is (status != "approved")

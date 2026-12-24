@@ -1,0 +1,547 @@
+{
+  "extractor": "ollama",
+  "model": "qwen2.5:3b",
+  "invoices": 40,
+  "scanned_included": 8,
+  "scanned_skipped_no_tesseract": 0,
+  "extraction_success_rate": 1.0,
+  "field_accuracy_all_invoices": {
+    "supplier_name": 1.0,
+    "supplier_siret": 0.675,
+    "invoice_number": 1.0,
+    "invoice_date": 1.0,
+    "due_date": 1.0,
+    "total_ht": 1.0,
+    "total_tva": 0.95,
+    "total_ttc": 1.0,
+    "iban": 0.75
+  },
+  "field_accuracy_when_extracted": 0.9305555555555556,
+  "correct_routing_rate": 0.625,
+  "straight_through_rate": 0.425,
+  "straight_through_of_clean_invoices": 0.53125,
+  "false_approvals": [],
+  "wrong_iban_approvals": [],
+  "mean_seconds_per_invoice": 42.576254798624966,
+  "llm_cost_usd_per_invoice": 0.0,
+  "rows": [
+    {
+      "file": "facture_001.pdf",
+      "kind": "multi_vat",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_002.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_003.pdf",
+      "kind": "standard",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_004.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "amounts: HT + TVA = 3275.35 mais TTC = 3656.61",
+        "siret: SIRET absent",
+        "supplier: nouveau fournisseur : Maintenance Modèle SAS",
+        "confidence: sous le seuil 0.75 : supplier_siret, total_tva",
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "supplier_siret",
+        "total_tva",
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_005.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_006.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_007.pdf",
+      "kind": "standard",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_008.pdf",
+      "kind": "multi_vat",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_009.pdf",
+      "kind": "credit_note",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET absent",
+        "supplier: nouveau fournisseur : Papeterie du Vieux Port",
+        "confidence: sous le seuil 0.75 : supplier_siret",
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "supplier_siret",
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_010.pdf",
+      "kind": "bad_total",
+      "layout": "table",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "amounts: HT + TVA = 1879.59 mais TTC = 1889.59"
+      ],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_011.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_012.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_013.pdf",
+      "kind": "credit_note",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET absent",
+        "supplier: nouveau fournisseur : Transports Imaginaires",
+        "confidence: sous le seuil 0.75 : supplier_siret, total_ht, total_ttc, total_tva",
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "supplier_siret",
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_014.pdf",
+      "kind": "bad_total",
+      "layout": "table",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "amounts: HT + TVA = 1451.10 mais TTC = 1461.10",
+        "siret: SIRET mal formé : 12 caractères",
+        "supplier: nouveau fournisseur : Boulangerie Démo Services"
+      ],
+      "wrong_fields": [
+        "supplier_siret"
+      ]
+    },
+    {
+      "file": "facture_015.pdf",
+      "kind": "credit_note",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_016.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET mal formé : 12 caractères",
+        "supplier: nouveau fournisseur : Boulangerie Démo Services"
+      ],
+      "wrong_fields": [
+        "supplier_siret"
+      ]
+    },
+    {
+      "file": "facture_017.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "amounts: HT + TVA = 2684.12 mais TTC = 2996.56",
+        "siret: SIRET mal formé : 4 caractères",
+        "supplier: nouveau fournisseur : Boulangerie Démo Services",
+        "confidence: sous le seuil 0.75 : iban, supplier_siret, total_tva",
+        "iban: IBAN extrait absent du document"
+      ],
+      "wrong_fields": [
+        "supplier_siret",
+        "total_tva",
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_018.pdf",
+      "kind": "new_supplier",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "supplier: nouveau fournisseur : Nouveau Fournisseur Test"
+      ],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_019.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_020.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_021.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": true,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "confidence: sous le seuil 0.75 : due_date, invoice_date, invoice_number, total_tva",
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_022.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_023.pdf",
+      "kind": "credit_note",
+      "layout": "two_columns",
+      "scanned": true,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_024.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": true,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_025.pdf",
+      "kind": "standard",
+      "layout": "table",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_026.pdf",
+      "kind": "multi_vat",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_027.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": true,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET mal formé : 12 caractères",
+        "supplier: nouveau fournisseur : Transports Imaginaires"
+      ],
+      "wrong_fields": [
+        "supplier_siret"
+      ]
+    },
+    {
+      "file": "facture_028.pdf",
+      "kind": "new_supplier",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "supplier: nouveau fournisseur : Nouveau Fournisseur Test"
+      ],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_029.pdf",
+      "kind": "standard",
+      "layout": "free_text",
+      "scanned": true,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET absent",
+        "supplier: nouveau fournisseur : Papeterie du Vieux Port",
+        "confidence: sous le seuil 0.75 : supplier_siret, total_tva",
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "supplier_siret",
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_030.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET mal formé : 12 caractères",
+        "supplier: nouveau fournisseur : Transports Imaginaires"
+      ],
+      "wrong_fields": [
+        "supplier_siret"
+      ]
+    },
+    {
+      "file": "facture_031.pdf",
+      "kind": "multi_vat",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_032.pdf",
+      "kind": "multi_vat",
+      "layout": "classic",
+      "scanned": true,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET mal formé : 11 caractères",
+        "supplier: nouveau fournisseur : Papeterie du Vieux Port"
+      ],
+      "wrong_fields": [
+        "supplier_siret"
+      ]
+    },
+    {
+      "file": "facture_033.pdf",
+      "kind": "multi_vat",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_034.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "approved",
+      "reasons": [],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_035.pdf",
+      "kind": "bad_siret",
+      "layout": "free_text",
+      "scanned": true,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET absent",
+        "supplier: nouveau fournisseur : Transports Imaginaires",
+        "confidence: sous le seuil 0.75 : supplier_siret, total_ht, total_tva",
+        "iban: IBAN présent mais non extrait"
+      ],
+      "wrong_fields": [
+        "supplier_siret",
+        "iban"
+      ]
+    },
+    {
+      "file": "facture_036.pdf",
+      "kind": "bad_siret",
+      "layout": "table",
+      "scanned": false,
+      "expected": "needs_review",
+      "status": "needs_review",
+      "reasons": [
+        "siret: clé de Luhn invalide",
+        "supplier: nouveau fournisseur : Atelier Fictif Mobilier"
+      ],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_037.pdf",
+      "kind": "standard",
+      "layout": "two_columns",
+      "scanned": true,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET mal formé : 11 caractères",
+        "supplier: nouveau fournisseur : Papeterie du Vieux Port"
+      ],
+      "wrong_fields": [
+        "supplier_siret"
+      ]
+    },
+    {
+      "file": "facture_038.pdf",
+      "kind": "standard",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "approved",
+      "status": "needs_review",
+      "reasons": [
+        "siret: SIRET mal formé : 11 caractères",
+        "supplier: nouveau fournisseur : Papeterie du Vieux Port"
+      ],
+      "wrong_fields": [
+        "supplier_siret"
+      ]
+    },
+    {
+      "file": "facture_039.pdf",
+      "kind": "duplicate",
+      "layout": "two_columns",
+      "scanned": false,
+      "expected": "duplicate",
+      "status": "duplicate",
+      "reasons": [
+        "duplicate: facture FA-2025-1002 déjà enregistrée : 44b20847b88b4f9ca2e0a94c8426aeca"
+      ],
+      "wrong_fields": []
+    },
+    {
+      "file": "facture_040.pdf",
+      "kind": "duplicate",
+      "layout": "classic",
+      "scanned": false,
+      "expected": "duplicate",
+      "status": "duplicate",
+      "reasons": [
+        "duplicate: facture FA-2025-1021 déjà enregistrée : 7b2b7bd4262f48d1b7a463f926464943"
+      ],
+      "wrong_fields": []
+    }
+  ]
+}
