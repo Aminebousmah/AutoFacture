@@ -22,7 +22,7 @@ def pdf_bytes() -> bytes:
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", size=10)
-    pdf.multi_cell(0, 6, f"Facture unique {uuid.uuid4().hex}, texte natif assez long pour lire.")
+    pdf.multi_cell(0, 6, f"Facture {uuid.uuid4().hex}. IBAN FR76 3000 6000 0112 3456 7890 189")
     return bytes(pdf.output())
 
 
