@@ -40,6 +40,7 @@ flowchart TD
 | **SIRET** | 14 chiffres, clé de Luhn, existence via l'API Recherche d'entreprises, avec cache | Validation humaine |
 | **Doublon** | Même fournisseur et même numéro, ou même fichier | Statut `duplicate`, validation humaine |
 | **Copie d'un illisible** | Au moins deux preuves (numéro, total, date) retrouvées dans le texte d'un document que l'extraction n'a pas su lire | Statut `duplicate`, validation humaine |
+| **IBAN** | L'IBAN extrait figure dans le texte de la facture ; s'il manque, le texte n'en contient pas | Validation humaine |
 | **Fournisseur** | Présent dans la table `suppliers` | Validation humaine |
 | **Confiance** | Chaque champ au-dessus du seuil, réglable | Validation humaine |
 
@@ -140,7 +141,7 @@ api/
   extractor.py     LLM et règles
   pdf_text.py      pdfplumber puis OCR
   local_llm.py     extraction par un modèle local, avec Ollama
-  checks/          amounts, siret, duplicates, unread, suppliers
+  checks/          amounts, siret, duplicates, unread, iban, suppliers
   store.py         PostgreSQL ou mémoire
   notify.py        message et boutons Telegram
   masking.py       masquage de l'IBAN
@@ -159,6 +160,7 @@ Le test d'intégration sur un vrai PostgreSQL se lance avec `TEST_DATABASE_URL=p
 
 - **Extraction LLM non mesurée** : voir plus haut. L'évaluation du modèle local se lance à la main dans GitHub Actions.
 - **Workflow n8n non exécuté avec de vrais comptes.** Il s'importe dans n8n, mais l'email, Drive, Sheets et Telegram n'ont pas été testés de bout en bout, faute de comptes connectés. Il n'y a donc pas encore de capture de la validation dans Telegram.
+- **Changement d'IBAN non détecté.** L'IBAN est comparé au document, pas à celui des factures précédentes du même fournisseur. Une fausse facture bien imitée passerait ce contrôle.
 - **Bouton Corriger.** Il relance les contrôles, mais la saisie des valeurs passe par `POST /validate`. Il n'y a pas de formulaire dans Telegram.
 - **Jeu de test généré.** Peu de variété par rapport à de vraies factures, et une OCR facile sur des scans propres.
 - **Cache SIRET en mémoire.** Il repart de zéro à chaque redémarrage.

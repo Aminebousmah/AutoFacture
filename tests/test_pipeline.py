@@ -14,8 +14,10 @@ from api.pipeline import Pipeline, check_confidence
 from api.schemas import CheckResult, Decision, InvoiceStatus, ValidateRequest
 from tests.conftest import VALID_SIRET
 
+DOCUMENT = "Facture de démonstration, IBAN : FR76 3000 6000 0112 3456 7890 189"
 
-def pdf_bytes(text: str = "Facture de démonstration, texte natif suffisamment long.") -> bytes:
+
+def pdf_bytes(text: str = DOCUMENT) -> bytes:
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", size=10)
