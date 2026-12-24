@@ -91,7 +91,7 @@ Comment lire ces chiffres :
 
 - **Les 100 % ne prouvent pas la qualité de l'extracteur.** Les règles ont été écrites en connaissant les mises en page du générateur. Elles échouent sur les 10 factures à mise en page libre, qui représentent le vrai enjeu d'un LLM.
 - **Un échec reste sûr.** Les 10 factures illisibles partent en validation humaine au lieu d'être approuvées.
-- **La fausse approbation est réelle.** `facture_040` copie `facture_021`, un scan que les règles n'ont pas su lire. Sans numéro enregistré pour l'original, la copie passe les contrôles. Elle est rattrapée plus tard : quand l'humain saisit l'original, le contrôle signale le doublon. Un test d'intégration couvre ce scénario. Entre-temps, la copie reste approuvée.
+- **Mesures antérieures au contrôle des copies d'illisibles.** La fausse approbation était `facture_040`, copie de `facture_021`, un scan que les règles n'ont pas su lire. Le nouveau contrôle la vise directement ([ADR 0001](docs/adr/0001-copie-illisible.md)). La CI refait l'évaluation complète, OCR compris, et échoue si une facture est approuvée à tort.
 
 ## Ce qui entoure la chaîne
 
@@ -157,7 +157,7 @@ Le test d'intégration sur un vrai PostgreSQL se lance avec `TEST_DATABASE_URL=p
 
 ## Limites
 
-- **Extraction LLM non mesurée** : voir plus haut.
+- **Extraction LLM non mesurée** : voir plus haut. L'évaluation du modèle local se lance à la main dans GitHub Actions.
 - **Workflow n8n non exécuté avec de vrais comptes.** Il s'importe dans n8n, mais l'email, Drive, Sheets et Telegram n'ont pas été testés de bout en bout, faute de comptes connectés. Il n'y a donc pas encore de capture de la validation dans Telegram.
 - **Bouton Corriger.** Il relance les contrôles, mais la saisie des valeurs passe par `POST /validate`. Il n'y a pas de formulaire dans Telegram.
 - **Jeu de test généré.** Peu de variété par rapport à de vraies factures, et une OCR facile sur des scans propres.
