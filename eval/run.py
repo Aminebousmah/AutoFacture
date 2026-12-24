@@ -74,6 +74,7 @@ def evaluate(samples: Path, extractor_name: str, threshold: float) -> dict:
     automated = 0
     automated_correctly = 0
     false_approvals: list[str] = []
+    wrong_iban_approvals: list[str] = []
     durations = []
     rows = []
     for truth in truths:
@@ -94,6 +95,8 @@ def evaluate(samples: Path, extractor_name: str, threshold: float) -> dict:
         automated_correctly += status == "approved" and truth["expected_status"] == "approved"
         if status == "approved" and truth["expected_status"] != "approved":
             false_approvals.append(truth["file"])
+        if status == "approved" and not field_hits["iban"]:
+            wrong_iban_approvals.append(truth["file"])
         rows.append({"file": truth["file"], "kind": truth["kind"], "layout": truth["layout"],
                      "scanned": truth["scanned"], "expected": truth["expected_status"],
                      "status": status, "reasons": result.review_reasons,
@@ -114,6 +117,7 @@ def evaluate(samples: Path, extractor_name: str, threshold: float) -> dict:
         "straight_through_rate": automated / n,
         "straight_through_of_clean_invoices": automated_correctly / expected_auto,
         "false_approvals": false_approvals,
+        "wrong_iban_approvals": wrong_iban_approvals,
         "mean_seconds_per_invoice": sum(durations) / n,
         "llm_cost_usd_per_invoice": extractor.cost / max(extractor.calls, 1),
         "rows": rows,

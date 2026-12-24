@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 
 from api.checks.amounts import check_amounts
 from api.checks.duplicates import check_duplicate, normalise_number
+from api.checks.iban import check_iban
 from api.checks.siret import SiretRegistry, check_siret
 from api.checks.suppliers import check_supplier
 from api.checks.unread import check_unread_twin, embed
@@ -110,6 +111,7 @@ class Pipeline:
         if all(check.passed for check in checks if check.name == "duplicate"):
             twin = check_unread_twin(invoice, pdf.text, self.store, invoice_id)
             checks = [twin if check.name == "duplicate" else check for check in checks]
+        checks.append(check_iban(invoice.iban, pdf.text))
         failed = [check for check in checks if not check.passed]
         self.store.log_event(
             invoice_id, "checked", detail={c.name: c.passed for c in checks}

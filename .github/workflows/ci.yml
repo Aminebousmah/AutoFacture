@@ -42,7 +42,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
       - run: uv run python eval/run.py --extractor rules
       - name: No invoice approved by mistake
-        run: python -c "import json; assert json.load(open('eval/results_rules.json'))['false_approvals'] == []"
+        run: python -c "import json; r = json.load(open('eval/results_rules.json')); assert r['false_approvals'] == r['wrong_iban_approvals'] == []"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

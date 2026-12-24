@@ -16,7 +16,10 @@ from tests.conftest import VALID_SIRET
 from tests.test_pipeline import pdf_bytes
 
 ORIGINAL = "Bonjour, voici notre facture FA-2025-1001 emise le 14 mars 2025 pour 120,00 euros."
-COPY = "Papeterie du Vieux Port. Facture n° FA-2025-1001 du 14/03/2025. Total TTC : 120,00"
+COPY = (
+    "Papeterie du Vieux Port. Facture n° FA-2025-1001 du 14/03/2025. Total TTC : 120,00"
+    " IBAN FR76 3000 6000 0112 3456 7890 189"
+)
 NEXT_MONTH = "Bonjour, voici notre facture FA-2025-1002 emise le 14 avril 2025 pour 120,00 euros."
 
 
