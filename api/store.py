@@ -30,6 +30,8 @@ class Store(Protocol):
     def add_supplier(self, siret: str, name: str) -> None: ...
     def save(self, stored: StoredInvoice, supplier_key: str, number: str) -> None: ...
     def get(self, invoice_id: str) -> StoredInvoice | None: ...
+    def save_text(self, invoice_id: str, body: str, embedding: list[float]) -> None: ...
+    def closest_unread(self, embedding: list[float], limit: int) -> list[tuple[str, str]]: ...
     def log_event(
         self, invoice_id: str, event: str, actor: str = "system", detail: dict | None = None
     ) -> None: ...
@@ -43,6 +45,7 @@ class InMemoryStore:
     hashes: dict[str, str] = field(default_factory=dict)
     numbers: dict[tuple[str, str], str] = field(default_factory=dict)
     event_log: list[dict[str, Any]] = field(default_factory=list)
+    texts: dict[str, tuple[str, list[float]]] = field(default_factory=dict)
 
     def find_by_hash(self, file_hash: str) -> str | None:
         return self.hashes.get(file_hash)
@@ -64,6 +67,21 @@ class InMemoryStore:
 
     def get(self, invoice_id: str) -> StoredInvoice | None:
         return self.invoices.get(invoice_id)
+
+    def save_text(self, invoice_id: str, body: str, embedding: list[float]) -> None:
+        self.texts[invoice_id] = (body, embedding)
+
+    def closest_unread(self, embedding: list[float], limit: int) -> list[tuple[str, str]]:
+        def similarity(item: tuple[str, tuple[str, list[float]]]) -> float:
+            return sum(a * b for a, b in zip(embedding, item[1][1], strict=True))
+
+        unread = [
+            (key, value)
+            for key, value in self.texts.items()
+            if self.invoices[key].status is InvoiceStatus.FAILED
+        ]
+        ranked = sorted(unread, key=similarity, reverse=True)
+        return [(key, body) for key, (body, _) in ranked[:limit]]
 
     def log_event(
         self, invoice_id: str, event: str, actor: str = "system", detail: dict | None = None
@@ -147,6 +165,22 @@ class PostgresStore:
             ExtractedInvoice.model_validate(payload) if payload else None,
             row["prompt_version"], row["model"],
         )
+
+    def save_text(self, invoice_id: str, body: str, embedding: list[float]) -> None:
+        self.connection.execute(
+            "insert into invoice_texts (invoice_id, body, embedding) values (%s, %s, %s::vector) "
+            "on conflict (invoice_id) do nothing",
+            (invoice_id, body, json.dumps(embedding)),
+        )
+
+    def closest_unread(self, embedding: list[float], limit: int) -> list[tuple[str, str]]:
+        rows = self.connection.execute(
+            "select t.invoice_id, t.body from invoice_texts t "
+            "join invoices i using (invoice_id) where i.status = %s "
+            "order by t.embedding <=> %s::vector limit %s",
+            (InvoiceStatus.FAILED.value, json.dumps(embedding), limit),
+        ).fetchall()
+        return [(row["invoice_id"], row["body"]) for row in rows]
 
     def log_event(
         self, invoice_id: str, event: str, actor: str = "system", detail: dict | None = None

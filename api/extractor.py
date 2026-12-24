@@ -195,4 +195,8 @@ def build_extractor(name: str | None = None) -> Extractor:
         return RuleExtractor()
     if choice == "llm":
         return LlmExtractor()
+    if choice == "ollama":
+        from api.local_llm import OllamaExtractor
+
+        return OllamaExtractor()
     raise ValueError(f"unknown extractor: {choice}")

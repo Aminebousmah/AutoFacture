@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: autofacture
+
+# The secret and the SQL migrations are created from outside: see docs/adr/0004-kubernetes.md
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - api.yaml
+  - network.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: autofacture

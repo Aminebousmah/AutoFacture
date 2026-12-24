@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16-alpine
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_DB: autofacture
           POSTGRES_USER: autofacture
@@ -28,6 +28,62 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv python install 3.12
       - run: uv sync
-      - run: psql "$TEST_DATABASE_URL" -f db/migrations/001_init.sql
+      - run: for f in db/migrations/*.sql; do psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
       - run: uv run ruff check .
       - run: uv run pytest -q
+
+  evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
+      - run: uv run python eval/run.py --extractor rules
+      - name: No invoice approved by mistake
+        run: python -c "import json; assert json.load(open('eval/results_rules.json'))['false_approvals'] == []"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: eval/results_rules.json
+
+  kubernetes:
+    runs-on: ubuntu-latest
+    env:
+      API_TOKEN: ci-only-token
+      PGPASSWORD: ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync --group dbt
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: autofacture
+      - run: docker build -t autofacture-api:latest .
+      - run: kind load docker-image autofacture-api:latest --name autofacture
+      - name: Deploy
+        run: |
+          kubectl apply -f k8s/namespace.yaml
+          kubectl -n autofacture create secret generic autofacture \
+            --from-literal=postgres-password="$PGPASSWORD" --from-literal=api-token="$API_TOKEN"
+          kubectl -n autofacture create configmap migrations --from-file=db/migrations
+          kubectl apply -k k8s
+          kubectl -n autofacture rollout status statefulset/postgres --timeout 180s
+          kubectl -n autofacture rollout status deployment/api --timeout 180s
+          kubectl -n autofacture exec -i postgres-0 -- psql -U autofacture -d autofacture -v ON_ERROR_STOP=1 < db/seed_demo.sql
+      - name: The 40 invoices go through the cluster
+        run: |
+          kubectl -n autofacture port-forward service/api 8000:8000 &
+          kubectl -n autofacture port-forward pod/postgres-0 5433:5432 &
+          sleep 4
+          uv run python tests/check_service.py
+          cd dbt && uv run dbt build --profiles-dir .
+      - if: failure()
+        run: |
+          kubectl -n autofacture get pods -o wide
+          kubectl -n autofacture describe pods | tail -60
+          kubectl -n autofacture logs -l app=api --tail 60
+          kubectl -n autofacture logs postgres-0 --tail 40

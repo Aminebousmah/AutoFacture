@@ -8,7 +8,10 @@ Automatisation n8n + IA pensée pour une PME. Le principe tient en une phrase : 
 ![n8n](https://img.shields.io/badge/n8n-auto--h%C3%A9berg%C3%A9-EA4B71?logo=n8n&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Claude API](https://img.shields.io/badge/API%20Claude-extraction-D97757?logo=anthropic&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-mod%C3%A8le%20local-000000?logo=ollama&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-postgres-FF694B?logo=dbt&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-kind-326CE5?logo=kubernetes&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 > **Aucune facture réelle dans ce dépôt.** `samples/` contient 40 factures factices générées par `samples/generate.py`, avec leur vérité terrain. Fournisseurs, SIRET et IBAN sont inventés.
@@ -36,6 +39,7 @@ flowchart TD
 | **Montants** | HT + TVA = TTC à ±0,01 €, et les lignes de TVA somment au total | Validation humaine |
 | **SIRET** | 14 chiffres, clé de Luhn, existence via l'API Recherche d'entreprises, avec cache | Validation humaine |
 | **Doublon** | Même fournisseur et même numéro, ou même fichier | Statut `duplicate`, validation humaine |
+| **Copie d'un illisible** | Au moins deux preuves (numéro, total, date) retrouvées dans le texte d'un document que l'extraction n'a pas su lire | Statut `duplicate`, validation humaine |
 | **Fournisseur** | Présent dans la table `suppliers` | Validation humaine |
 | **Confiance** | Chaque champ au-dessus du seuil, réglable | Validation humaine |
 
@@ -89,6 +93,13 @@ Comment lire ces chiffres :
 - **Un échec reste sûr.** Les 10 factures illisibles partent en validation humaine au lieu d'être approuvées.
 - **La fausse approbation est réelle.** `facture_040` copie `facture_021`, un scan que les règles n'ont pas su lire. Sans numéro enregistré pour l'original, la copie passe les contrôles. Elle est rattrapée plus tard : quand l'humain saisit l'original, le contrôle signale le doublon. Un test d'intégration couvre ce scénario. Entre-temps, la copie reste approuvée.
 
+## Ce qui entoure la chaîne
+
+- **Modèle local.** `EXTRACTOR=ollama` lit les factures avec un modèle ouvert, sans qu'elles quittent la machine ([ADR 0002](docs/adr/0002-modele-local.md)).
+- **pgvector.** Il retrouve les documents illisibles proches d'une nouvelle facture, puis le code cherche des preuves dans leur texte ([ADR 0001](docs/adr/0001-copie-illisible.md)).
+- **dbt.** Parcours de chaque facture, dépenses par fournisseur et montants inhabituels ([ADR 0003](docs/adr/0003-dbt.md)).
+- **Kubernetes.** La CI déploie la chaîne sur un vrai cluster jetable et y envoie les 40 factures ([ADR 0004](docs/adr/0004-kubernetes.md)).
+
 ## Démarrage
 
 ```bash
@@ -106,6 +117,8 @@ docker compose up -d --build --wait
 docker compose exec -T postgres psql -U autofacture -d autofacture < db/seed_demo.sql
 docker compose exec -T n8n n8n import:workflow --input=/workflows/autofacture.json
 ```
+
+Une base créée avant l'ajout de pgvector garde son volume : y appliquer `db/migrations/002_unread_texts.sql` à la main.
 
 Sans clé API, `EXTRACTOR=rules` fait tourner le flux. Comme les SIRET des exemples n'existent pas, `SIRET_CHECK=format` évite qu'ils soient tous rejetés par le registre public. Ce mode est réservé à la démonstration.
 
@@ -126,13 +139,16 @@ api/
   pipeline.py      lecture, extraction, contrôles, décision
   extractor.py     LLM et règles
   pdf_text.py      pdfplumber puis OCR
-  checks/          amounts, siret, duplicates, suppliers
+  local_llm.py     extraction par un modèle local, avec Ollama
+  checks/          amounts, siret, duplicates, unread, suppliers
   store.py         PostgreSQL ou mémoire
   notify.py        message et boutons Telegram
   masking.py       masquage de l'IBAN
 prompts/           prompts versionnés
 n8n/workflows/     workflow exporté
 db/migrations/     schéma SQL
+dbt/               tables d'analyse et leurs tests
+k8s/               déploiement Kubernetes
 samples/           factures factices et vérité terrain
 eval/              évaluation champ par champ
 ```

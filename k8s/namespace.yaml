@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: autofacture
+  labels:
+    # Root containers and privilege escalation are refused by the cluster itself
+    pod-security.kubernetes.io/enforce: restricted

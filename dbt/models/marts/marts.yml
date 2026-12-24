@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fct_invoice_journey
+    columns:
+      - name: invoice_id
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments: { values: [approved, needs_review, rejected, duplicate, failed] }
+      - name: received_at
+        tests: [not_null]
+  - name: mart_supplier_spend
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: total_ttc
+        tests: [not_null]
+  - name: mart_unusual_amounts
+    columns:
+      - name: invoice_id
+        tests: [unique]
+
+unit_tests:
+  - name: a_large_amount_does_not_hide_itself
+    description: Five usual invoices and one ten times larger. Only the last one is unusual.
+    model: mart_unusual_amounts
+    given:
+      - input: ref('stg_invoices')
+        rows:
+          - { invoice_id: a, supplier_siret: s, status: approved, total_ttc: 100 }
+          - { invoice_id: b, supplier_siret: s, status: approved, total_ttc: 104 }
+          - { invoice_id: c, supplier_siret: s, status: approved, total_ttc: 97 }
+          - { invoice_id: d, supplier_siret: s, status: approved, total_ttc: 110 }
+          - { invoice_id: e, supplier_siret: s, status: approved, total_ttc: 92 }
+          - { invoice_id: f, supplier_siret: s, status: approved, total_ttc: 1000 }
+          - { invoice_id: g, supplier_siret: s, status: needs_review, total_ttc: 9000 }
+    expect:
+      rows:
+        - { invoice_id: f, total_ttc: 1000 }

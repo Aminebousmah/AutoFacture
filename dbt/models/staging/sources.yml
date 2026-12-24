@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: autofacture
+    schema: public
+    tables:
+      - name: invoices
+      - name: invoice_events
+      - name: suppliers
