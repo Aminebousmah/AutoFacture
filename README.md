@@ -16,6 +16,8 @@ Automatisation n8n + IA pensée pour une PME. Le principe tient en une phrase : 
 
 > **Aucune facture réelle dans ce dépôt.** `samples/` contient 40 factures factices générées par `samples/generate.py`, avec leur vérité terrain. Fournisseurs, SIRET et IBAN sont inventés.
 
+**Sommaire** : [Le flux](#le-flux) · [Les contrôles](#les-contrôles) · [Ce que voit le valideur](#ce-que-voit-le-valideur) · [Évaluation](#évaluation) · [Ce qui entoure la chaîne](#ce-qui-entoure-la-chaîne) · [Démarrage](#démarrage) · [Comment c'est construit](#comment-cest-construit) · [Limites](#limites)
+
 ## Le flux
 
 ```mermaid
